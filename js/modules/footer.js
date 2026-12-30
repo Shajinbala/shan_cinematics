@@ -10,7 +10,9 @@
       connect.append(
         h("a", { href: "https://wa.me/" + site.whatsapp, target: "_blank", rel: "noopener" }, "WhatsApp", icon("arrow")),
         h("a", { href: "https://www.instagram.com/" + site.instagram + "/", target: "_blank", rel: "noopener" }, "@" + site.instagram, icon("arrow")),
-        h("a", { href: "mailto:" + site.email }, site.email)
+        // Full address on wide screens; just "Email" on phones, where the column is narrow.
+        h("a", { class: "footer-email", href: "mailto:" + site.email, "aria-label": "Email " + site.email },
+          h("span", { class: "email-full" }, site.email), h("span", { class: "email-short" }, "Email"))
       );
     }
 

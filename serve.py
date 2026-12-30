@@ -2,6 +2,7 @@
 
 Run from this folder:   python serve.py        (then open http://127.0.0.1:5500/)
 Optional port:          python serve.py 8000
+Phones on your Wi-Fi:   python serve.py --lan  (prints a link like http://192.168.1.20:5500/)
 
 Unlike `python -m http.server`, this supports HTTP Range requests, which browsers
 need to stream and seek video without downloading whole files, and it disables
@@ -9,6 +10,7 @@ caching so edits to HTML/CSS/JS show up on a normal refresh.
 """
 import os
 import re
+import socket
 import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
@@ -77,8 +79,30 @@ class Server(ThreadingHTTPServer):
     daemon_threads = True
 
 
+def wifi_address():
+    """This computer's address on the local network (no traffic is sent)."""
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        s.connect(("10.255.255.255", 1))
+        return s.getsockname()[0]
+    except OSError:
+        return None
+    finally:
+        s.close()
+
+
 if __name__ == "__main__":
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 5500
+    args = sys.argv[1:]
+    lan = "--lan" in args
+    numbers = [a for a in args if a.isdigit()]
+    port = int(numbers[0]) if numbers else 5500
+    host = "0.0.0.0" if lan else "127.0.0.1"
+    server = Server((host, port), Handler)
     print(f"Serving Shan Cinematics at http://127.0.0.1:{port}/  (Ctrl+C to stop)")
-    Server(("127.0.0.1", port), Handler).serve_forever()
+    if lan:
+        ip = wifi_address()
+        if ip:
+            print(f"On your phone (same Wi-Fi): http://{ip}:{port}/")
+        print("If the phone can't connect, allow Python through Windows Firewall for your Wi-Fi's network type (Private or Public).")
+    server.serve_forever()

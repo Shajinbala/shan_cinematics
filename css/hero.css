@@ -159,6 +159,23 @@
   opacity: .8;
 }
 
+/* Auto mode (phones): one screen, projects advance on a timer */
+.hero-autobar { display: none; }
+.hero-reel.is-auto .hero-stage { touch-action: pan-y; } /* vertical scroll stays native; we read horizontal swipes */
+.hero-reel.is-auto .hero-autobar {
+  position: absolute;
+  left: var(--pad);
+  top: calc(34% + 126px);
+  display: block;
+  width: 96px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(255 255 255 / .25);
+}
+.hero-autobar i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+@keyframes hero-auto { to { transform: scaleX(1); } }
+
 /* Entry after the opening screen */
 body.is-loading .hero-content { opacity: 0; }
 .hero-content { transition: opacity .6s var(--ease-out) .2s; }

@@ -1,6 +1,6 @@
 # Shan Cinematics — website
 
-A static site (HTML, CSS, JavaScript). No build step: upload the whole folder to any static host (Netlify, Vercel, GitHub Pages, cPanel). To preview locally, run `python serve.py` in this folder and open http://127.0.0.1:5500/. Use `serve.py` rather than `python -m http.server`: the built-in server can't stream video in pieces, so the browser downloads every clip in full and other sections stall while they load.
+A static site (HTML, CSS, JavaScript). No build step: upload the whole folder to any static host (Netlify, Vercel, GitHub Pages, cPanel). To preview locally, run `python serve.py` in this folder and open http://127.0.0.1:5500/. To open it on a phone on the same Wi-Fi, run `python serve.py --lan` and use the link it prints (e.g. http://10.0.0.6:5500/). Use `serve.py` rather than `python -m http.server`: the built-in server can't stream video in pieces, so the browser downloads every clip in full and other sections stall while they load.
 
 ## Folder structure
 
