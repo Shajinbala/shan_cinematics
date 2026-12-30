@@ -1,0 +1,219 @@
+/* ==========================================================================
+   Layout: wrapper, section rhythm, preloader, header, footer
+   ========================================================================== */
+
+.wrap { width: min(90%, 1440px); margin-inline: auto; }
+
+.block-section { padding-block: clamp(64px, 7.5vw, 120px); }
+.block-section + .block-section { border-top: 1px solid var(--line-soft); }
+
+.heading { margin-bottom: clamp(28px, 2.9vw, 44px); gap: 12px; }
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8.53fr);
+  gap: clamp(32px, 7.2vw, 104px);
+  align-items: start;
+}
+.section-intro { position: sticky; top: 120px; }
+
+/* --------------------------------------------------------------------------
+   Opening / preloader: the logo is written in, then the screen splits open
+   -------------------------------------------------------------------------- */
+#opening {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+#opening::before,
+#opening::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  z-index: -1;
+  height: calc(50% + 1px);
+  background: var(--ink);
+  transition: transform .64s var(--ease-in-out);
+}
+#opening::before { top: 0; }
+#opening::after { bottom: 0; }
+
+.opening-frame { display: grid; justify-items: center; gap: clamp(40px, 5vw, 56px); transition: opacity .35s, transform .6s var(--ease-in-out); }
+
+/* Logo "written" in: preloader.js drives --p (Shan wipe), --d (pen stroke) and .is-written */
+.opening-logo { position: relative; width: clamp(190px, 22vw, 300px); aspect-ratio: 544 / 266; }
+.opening-logo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.opening-shan {
+  --edge: calc(var(--p, 0) * 1%);
+  clip-path: inset(0 0 25% 0);
+  -webkit-mask-image: linear-gradient(102deg, #000 calc(var(--edge) - 9%), transparent var(--edge));
+  mask-image: linear-gradient(102deg, #000 calc(var(--edge) - 9%), transparent var(--edge));
+}
+.opening-cine { clip-path: inset(76% 50% 0 50%); opacity: 0; transition: clip-path 1s var(--ease-in-out), opacity .6s; }
+.opening-stroke { position: absolute; left: -6%; top: 108%; width: 112%; height: 24%; overflow: visible; }
+.opening-stroke path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: var(--d, 1);
+  opacity: .5;
+  transition: opacity .6s;
+}
+.opening-caption {
+  font: 500 11px/1 var(--font-mono);
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .7s var(--ease-out), transform .9s var(--ease-out);
+}
+.is-written .opening-cine { clip-path: inset(76% 0 0 0); opacity: 1; }
+.is-written .opening-stroke path { opacity: .18; }
+.is-written .opening-caption { opacity: 1; transform: none; }
+
+#opening.leaving .opening-frame { opacity: 0; transform: scale(.97); }
+#opening.leaving::before { transform: translateY(-100%); }
+#opening.leaving::after { transform: translateY(100%); }
+#opening.gone { display: none; }
+
+
+/* --------------------------------------------------------------------------
+   Header: floating liquid-glass pill
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  z-index: 20;
+  width: min(94%, 1440px);
+  padding-inline: clamp(13px, 2.2vw, 34px);
+  border-radius: 32px;
+  transform: translateX(-50%);
+  transition: border-radius .3s;
+}
+
+.header-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+  height: 62px;
+}
+
+.brand { justify-self: start; display: flex; align-items: center; }
+.brand img { width: 84px; height: auto; }
+
+.nav-links { display: flex; gap: 10px; font-size: 14px; font-weight: 600; color: #d7d7d7; }
+.nav-links a {
+  padding: 8px 16.5px;
+  border-radius: 999px;
+  transition: background-color .25s, color .25s, box-shadow .25s;
+}
+.nav-links a:hover { color: #fff; }
+.nav-links a.is-current {
+  color: #fff;
+  background: linear-gradient(rgb(255 255 255 / .16), rgb(255 255 255 / .07));
+  box-shadow: inset 0 1px rgb(255 255 255 / .12);
+}
+
+.header-actions { justify-self: end; display: flex; align-items: center; gap: 8px; }
+
+.book-link {
+  min-height: 38px;
+  background: linear-gradient(rgb(255 255 255 / .153), rgb(255 255 255 / .05));
+  border-color: rgb(255 255 255 / .35);
+}
+.book-link.is-current { color: var(--ink); background: var(--white); border-color: var(--white); }
+
+.menu-toggle { display: none; width: 42px; height: 42px; background: transparent; border-color: transparent; }
+.menu-toggle svg { width: 22px; height: 22px; }
+
+.mobile-menu {
+  display: grid;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .45s var(--ease-out), padding .45s var(--ease-out);
+}
+.mobile-menu a { padding: 13px 4px; border-top: 1px solid var(--line-soft); font-size: 17px; font-weight: 600; }
+.site-header.expanded { border-radius: 26px; }
+.site-header.expanded .mobile-menu { max-height: 340px; padding-bottom: 10px; }
+
+/* --------------------------------------------------------------------------
+   Footer: halftone ridges + glass frame
+   -------------------------------------------------------------------------- */
+.site-footer {
+  position: relative;
+  border-top: 1px solid var(--line-soft);
+  overflow: clip;
+  isolation: isolate;
+}
+
+.footer-ridges { position: absolute; inset: auto 0 0; z-index: -1; height: 76%; pointer-events: none; }
+.footer-ridges canvas { width: 100%; height: 100%; animation: drift-ridgelines 26s ease-in-out infinite alternate; }
+.footer-mist {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--ink), transparent 22%),
+    linear-gradient(0deg, rgb(8 8 8 / .55), transparent 30%);
+}
+@keyframes drift-ridgelines { from { transform: translateX(-1.2%) scale(1.03); } to { transform: translateX(1.2%) scale(1.03); } }
+
+.site-footer > .wrap { padding: clamp(56px, 6vw, 86px) 0 clamp(160px, 19vw, 274px); }
+
+.footer-frame {
+  padding: clamp(24px, 3.3vw, 47px);
+  border-radius: 28px;
+  background:
+    radial-gradient(460px 120px at 14% 0, rgb(255 255 255 / .14), transparent),
+    linear-gradient(150deg, rgb(22 22 22 / .96), rgb(16 16 16 / .925));
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: minmax(0, 2.25fr) minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(28px, 4vw, 58px);
+  padding: 18px 0 42px;
+}
+.footer-identity img { width: clamp(150px, 15vw, 210px); height: auto; margin-bottom: 26px; }
+.footer-identity p { max-width: 260px; font-size: 17px; line-height: 1.5; color: #cfcfcf; }
+.footer-identity .footer-place { max-width: 300px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+.footer-links { display: grid; gap: 8px; align-content: start; font-size: 14px; font-weight: 600; color: #d7d7d7; }
+.footer-links b { margin-bottom: 4px; font-size: 15px; font-weight: 750; color: #fff; }
+.footer-links a { display: inline-flex; align-items: center; gap: 6px; width: fit-content; transition: color .2s; }
+.footer-links a:hover { color: #fff; }
+.footer-links a svg { width: 13px; height: 13px; }
+
+.footer-meta { padding-top: 12px; border-top: 1px solid var(--line-soft); flex-wrap: wrap; }
+.footer-meta small { font-size: 13px; color: var(--muted); }
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 1000px) {
+  .nav-links { display: none; }
+  .header-bar { grid-template-columns: 1fr auto; }
+  .menu-toggle { display: inline-flex; }
+  .split { grid-template-columns: 1fr; }
+  .section-intro { position: static; }
+  .footer-content { grid-template-columns: 1fr 1fr; }
+  .footer-identity { grid-column: 1 / -1; }
+}
+
+@media (max-width: 560px) {
+  .wrap { width: calc(100% - 32px); }
+  .site-header { width: calc(100% - 24px); top: 12px; padding-inline: 14px 6px; }
+  .header-bar { height: 56px; }
+  .brand img { width: 70px; }
+  .book-link { padding-inline: 14px; font-size: 13px; }
+  .footer-content { grid-template-columns: 1fr; }
+  .footer-meta { flex-direction: column; align-items: flex-start; gap: 0; }
+}

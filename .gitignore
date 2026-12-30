@@ -1,0 +1,13 @@
+# Raw uploads in the top-level folder only (the site uses the renamed copies in assets/videos/reels/)
+/videos/
+
+# Older video versions the site no longer uses
+assets/videos/hero page.MP4
+assets/videos/about page video.MOV
+assets/videos/about.webm
+
+# OS / editor clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+__pycache__/

@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#080808" />
+  <title>Shan Cinematics | Cinematic Films & Video Editing</title>
+  <meta name="description" content="Shan Cinematics is a cinematography and video editing studio in Pudukkottai, shooting automotive films, reels and events across Tamil Nadu. Watch past work and book a shoot." />
+  <meta property="og:title" content="Shan Cinematics | Cinematic Films & Video Editing" />
+  <meta property="og:description" content="Cinematic films and reels. Watch past work and book a shoot with Shan Cinematics." />
+  <meta property="og:image" content="assets/images/hero-poster.jpg" />
+  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600&family=IBM+Plex+Sans:wght@400&family=Instrument+Sans:wght@400&family=Manrope:wght@400..800&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/images/logo.png" as="image" />
+
+  <link rel="stylesheet" href="css/vendor/lenis.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+</head>
+<body class="is-loading">
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 4.8v14.4a.8.8 0 0 0 1.2.7l11.4-7.2a.8.8 0 0 0 0-1.4L8.7 4.1a.8.8 0 0 0-1.2.7z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4.5" height="16" rx="1.2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.5-2h5.6l1.5 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <!-- Opening / preloader -->
+  <div id="opening" role="status" aria-label="Loading Shan Cinematics">
+    <div class="opening-frame" aria-hidden="true">
+      <div class="opening-logo">
+        <img class="opening-shan" src="assets/images/logo.png" alt="" width="544" height="266" />
+        <img class="opening-cine" src="assets/images/logo.png" alt="" width="544" height="266" />
+        <svg class="opening-stroke" viewBox="0 0 544 60" preserveAspectRatio="none"><path d="M4 44 C 120 8, 300 58, 540 18" pathLength="1" /></svg>
+      </div>
+      <p class="opening-caption">Cinematic films &amp; video editing</p>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header liquid-surface" id="header">
+    <div class="header-bar">
+      <a class="brand" href="#home" aria-label="Shan Cinematics home">
+        <img src="assets/images/logo.png" alt="Shan Cinematics" width="90" height="44" />
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#films">Films</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About</a>
+        <a href="#book">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="pill book-link" href="#book" data-book-mode="book">Book a shoot <svg><use href="#i-arrow"/></svg></a>
+        <button class="icon round menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
+          <svg><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+      <a href="#films">Films</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+      <a href="#book">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero: pinned showreel (projects grow in as you scroll) -->
+    <section class="hero-reel" id="home" aria-label="Showreel" data-hero>
+      <div class="hero-stage">
+        <div class="hero-layers" data-hero-layers></div>
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <div class="hero-row">
+            <h1 class="hero-title" data-hero-title aria-live="polite"></h1>
+            <button class="hero-view" type="button" data-hero-view>View project</button>
+          </div>
+          <span class="hero-count" data-hero-count aria-hidden="true"></span>
+          <div class="hero-meta">
+            <div class="hero-fields" data-hero-fields></div>
+          </div>
+          <p class="hero-tagline" data-hero-tagline></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Past works -->
+    <section class="wrap block-section" id="films" aria-labelledby="films-title">
+      <div class="heading between reel-heading">
+        <h2 class="scroll-reveal" id="films-title">Past works</h2>
+        <div class="actions">
+          <a class="inline-link" href="#services">Explore services <svg><use href="#i-down"/></svg></a>
+          <div class="reel-carousel-controls scroll-reveal" role="group" aria-label="Reel carousel controls">
+            <button class="icon round" type="button" data-reel-prev aria-label="Previous reel"><svg><use href="#i-left"/></svg></button>
+            <button class="icon round" type="button" data-reel-auto aria-label="Pause carousel"><svg><use href="#i-pause"/></svg></button>
+            <button class="icon round" type="button" data-reel-next aria-label="Next reel"><svg><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="reel-stage">
+        <div class="reel-track" data-reel-track tabindex="0" aria-label="Past works"></div>
+      </div>
+      <div class="reel-progress">
+        <div class="reel-carousel-meter"><span data-reel-meter></span></div>
+        <span class="reel-carousel-count" data-reel-count aria-live="polite">01 / 01</span>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="wrap block-section" id="services" aria-labelledby="services-title">
+      <div class="heading">
+        <h2 class="scroll-reveal" id="services-title">Services</h2>
+      </div>
+      <div class="service-browser scroll-reveal">
+        <div class="service-list" data-service-list></div>
+        <div class="service-visual" data-service-visual>
+          <div class="service-stage" data-service-stage></div>
+          <div class="service-controls between">
+            <span class="service-count"><span data-service-index>01</span><i></i><span data-service-total>08</span></span>
+            <div class="actions">
+              <button class="icon round" type="button" data-service-prev aria-label="Previous service"><svg><use href="#i-left"/></svg></button>
+              <button class="icon round" type="button" data-service-next aria-label="Next service"><svg><use href="#i-right"/></svg></button>
+            </div>
+          </div>
+          <button class="service-play" type="button" data-service-play aria-label="Play service sample"><svg><use href="#i-play"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="wrap block-section split" id="pricing" aria-labelledby="pricing-title">
+      <div class="stack section-intro">
+        <p class="kicker">Per video · INR</p>
+        <h2 class="scroll-reveal" id="pricing-title">Pricing</h2>
+        <p class="muted" data-pricing-note></p>
+      </div>
+      <div class="price-list scroll-reveal">
+        <div data-price-list></div>
+        <div class="custom-package">
+          <h3>Custom packages</h3>
+          <a class="inline-link" href="#book" data-book-mode="enquiry">Discuss a package <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="wrap block-section" id="about" aria-labelledby="about-title">
+      <div class="about-panel scroll-reveal">
+        <div class="about-copy">
+          <h2 id="about-title">About</h2>
+          <div class="about-text">
+            <p class="statement" data-about-text></p>
+            <p class="about-tagline" data-about-tagline></p>
+          </div>
+          <div class="founder" data-founder hidden></div>
+          <div class="about-actions">
+            <a class="instagram-profile" data-instagram target="_blank" rel="noopener">
+              <span class="instagram-icon"><svg><use href="#i-camera"/></svg></span>
+              <span class="instagram-account">
+                <small>Instagram</small>
+                <strong data-instagram-handle></strong>
+              </span>
+              <svg class="arrow"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="pill light" href="#book" data-book-mode="enquiry">Get in touch <svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="about-photo" data-about-media></div>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section class="wrap block-section split request-section" id="book" aria-labelledby="book-title">
+      <div class="stack section-intro">
+        <h2 class="scroll-reveal" id="book-title">Start a project</h2>
+        <div class="actions" data-contact-links></div>
+      </div>
+
+      <div class="request-panel scroll-reveal">
+        <div class="request-modes" role="tablist" aria-label="Request type">
+          <button type="button" role="tab" aria-selected="true" data-mode="book">Book a shoot</button>
+          <button type="button" role="tab" aria-selected="false" data-mode="enquiry">Send an enquiry</button>
+        </div>
+
+        <!-- Book a shoot -->
+        <div class="request-mode-body" data-mode-body="book">
+          <div class="booking-terms-notice">
+            <p>Review before booking.</p>
+            <button type="button" class="inline-link" data-open-terms>Terms and conditions <svg><use href="#i-arrow"/></svg></button>
+          </div>
+          <form class="request stack" data-booking-form novalidate>
+            <label class="booking-service">
+              <span class="booking-service-label"><b>01</b> Choose a service</span>
+              <select name="service" class="booking-select" data-service-select required></select>
+            </label>
+
+            <div class="booking-steps" data-booking-steps hidden>
+              <div class="booking-rate" data-booking-rate></div>
+
+              <h3 class="step-title">02 / Pick a date and slot</h3>
+              <div class="calendar" data-calendar></div>
+              <button type="button" class="inline-link" data-mode-switch="enquiry">Can’t find a date? Send an enquiry <svg><use href="#i-arrow"/></svg></button>
+
+              <h3 class="step-title">03 / Project details</h3>
+              <div class="pair">
+                <label>Name<input name="name" required minlength="2" maxlength="90" autocomplete="name" /></label>
+                <label>WhatsApp or phone<input name="phone" type="tel" required minlength="7" maxlength="25" autocomplete="tel" /></label>
+              </div>
+              <div class="pair">
+                <label>Email (optional)<input name="email" type="email" maxlength="120" autocomplete="email" /></label>
+                <label>Shoot location<input name="location" maxlength="120" /></label>
+              </div>
+              <label>Tell us about your project<textarea name="message" rows="5" maxlength="1200"></textarea></label>
+              <label class="check"><input type="checkbox" name="agree" required /> I agree to be contacted about this project.</label>
+              <p class="error" data-form-error role="alert"></p>
+              <button class="pill light" type="submit">Review request <svg><use href="#i-arrow"/></svg></button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Send an enquiry -->
+        <div class="request-mode-body" data-mode-body="enquiry" hidden>
+          <form class="request stack" data-enquiry-form novalidate>
+            <label>Service of interest (optional)<select name="service" class="booking-select" data-service-select></select></label>
+            <div class="pair">
+              <label>Name<input name="name" required minlength="2" maxlength="90" autocomplete="name" /></label>
+              <label>WhatsApp or phone<input name="phone" type="tel" required minlength="7" maxlength="25" autocomplete="tel" /></label>
+            </div>
+            <div class="pair">
+              <label>Email (optional)<input name="email" type="email" maxlength="120" autocomplete="email" /></label>
+              <label>Shoot location (optional)<input name="location" maxlength="120" /></label>
+            </div>
+            <div class="pair">
+              <label>Preferred date (optional)<input name="preferred" type="date" /></label>
+              <label>Budget (optional)<input name="budget" maxlength="40" /></label>
+            </div>
+            <label>Tell us about your project<textarea name="message" rows="5" maxlength="1200"></textarea></label>
+            <label class="check"><input type="checkbox" name="agree" required /> I agree to be contacted about this project.</label>
+            <p class="error" data-form-error role="alert"></p>
+            <button class="pill light" type="submit">Send enquiry <svg><use href="#i-arrow"/></svg></button>
+          </form>
+        </div>
+
+        <div class="request-review" data-review hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-ridges" aria-hidden="true">
+      <canvas data-ridges></canvas>
+      <div class="footer-mist"></div>
+    </div>
+    <div class="wrap">
+      <div class="footer-frame liquid-surface scroll-reveal">
+        <div class="footer-content">
+          <div class="footer-identity">
+            <img src="assets/images/logo.png" alt="Shan Cinematics" width="200" height="98" loading="lazy" />
+            <p>Cinematic films and video editing.</p>
+            <p class="footer-place">Based in Pudukkottai · Shooting across Tamil Nadu</p>
+          </div>
+          <nav class="footer-links" aria-label="Explore">
+            <b>Explore</b>
+            <a href="#films">Past works</a>
+            <a href="#services">Services</a>
+            <a href="guide/">Film guide</a>
+            <a href="#pricing">Pricing</a>
+          </nav>
+          <nav class="footer-links" aria-label="Connect" data-footer-connect>
+            <b>Connect</b>
+            <a href="#book" data-book-mode="book">Book a shoot</a>
+            <a href="#book" data-book-mode="enquiry">Get in touch</a>
+          </nav>
+        </div>
+        <div class="footer-meta between">
+          <small>© Shan Cinematics</small>
+          <button type="button" class="inline-link" data-open-terms>Terms and conditions</button>
+          <a class="inline-link" href="#home">Back to top <svg><use href="#i-up"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Video player dialog -->
+  <dialog class="player" data-player aria-label="Video player" data-lenis-prevent>
+    <div class="player-inner">
+      <div class="dialog-head between">
+        <b data-player-title></b>
+        <button class="icon round" type="button" data-player-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="player-media" data-player-media></div>
+      <a class="pill light" href="#book" data-player-enquire>Enquire about this film <svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </dialog>
+
+  <!-- Terms dialog -->
+  <dialog class="player terms" data-terms aria-labelledby="terms-title" data-lenis-prevent>
+    <div class="player-inner">
+      <div class="dialog-head between">
+        <b id="terms-title">Terms and conditions</b>
+        <button class="icon round" type="button" data-terms-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <ol class="terms-list" data-terms-list></ol>
+    </div>
+  </dialog>
+
+  <script src="js/vendor/lenis.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/modules/utils.js"></script>
+  <script src="js/modules/smooth.js"></script>
+  <script src="js/modules/preloader.js"></script>
+  <script src="js/modules/header.js"></script>
+  <script src="js/modules/player.js"></script>
+  <script src="js/modules/hero.js"></script>
+  <script src="js/modules/reels.js"></script>
+  <script src="js/modules/booking.js"></script>
+  <script src="js/modules/services.js"></script>
+  <script src="js/modules/pricing.js"></script>
+  <script src="js/modules/about.js"></script>
+  <script src="js/modules/footer.js"></script>
+  <script src="js/modules/ridges.js"></script>
+  <script src="js/modules/reveal.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
